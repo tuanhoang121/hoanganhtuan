@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Cá Nhân</title>
+    <style>
+        /* Reset cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Thanh điều hướng (Navbar) */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        /* Các phần chính (Sections) */
+        section {
+            padding: 100px 20px 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Phần Hero (Giới thiệu chung) */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .hero-text h1 span {
+            color: #007bff;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #007bff;
+            color: #fff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .hero-img {
+            flex: 1;
+            text-align: right;
+        }
+
+        .hero-img img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Tiêu đề các mục */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #007bff;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Kỹ năng (Skills) */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .skill-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-box h3 {
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        /* Dự án (Projects) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .project-img {
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-weight: bold;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Liên hệ (Contact) */
+        .contact-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Thu gọn menu trên mobile (có thể làm thêm menu hamburger sau) */
+            }
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 140px;
+            }
+            .hero-img {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            .hero-img img {
+                width: 200px;
+                height: 200px;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng -->
+    <header>
+        <nav>
+            <div class="logo">MyProfile.</div>
+            <ul>
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#skills">Kỹ năng</a></li>
+                <li><a href="#projects">Dự án</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Phần Giới thiệu chính -->
+    <section id="home">
+        <div class="hero-text">
+            <h1>Xin chào, Tôi là <br><span>Nguyễn Văn A</span></h1>
+            <p>Một Lập trình viên Web / Nhà thiết kế giao diện đam mê tạo ra các sản phẩm công nghệ đẹp mắt, mượt mà và tối ưu trải nghiệm người dùng.</p>
+            <a href="#contact" class="btn">Liên hệ ngay</a>
+        </div>
+        <div class="hero-img">
+            <!-- Thay link ảnh của bạn vào đây (Sử dụng ảnh hình vuông để hiển thị tròn đẹp nhất) -->
+            <img src="https://via.placeholder.com/300" alt="Ảnh chân dung">
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background: #eee;">
+
+    <!-- Phần Kỹ năng -->
+    <section id="skills">
+        <h2 class="section-title">Kỹ Năng Của Tôi</h2>
+        <div class="skills-container">
+            <div class="skill-box">
+                <h3>Front-End</h3>
+                <p>HTML, CSS, JavaScript, ReactJS</p>
+            </div>
+            <div class="skill-box">
+                <h3>Back-End</h3>
+                <p>Node.js, Python, MySQL</p>
+            </div>
+            <div class="skill-box">
+                <h3>Thiết kế</h3>
+                <p>UI/UX Design, Figma, Photoshop</p>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background: #eee;">
+
+    <!-- Phần Dự án -->
+    <section id="projects">
+        <h2 class="section-title">Dự Án Nổi Bật</h2>
+        <div class="projects-grid">
+            <!-- Dự án 1 -->
+            <div class="project-card">
+                <div class="project-img">Hình ảnh dự án 1</div>
+                <div class="project-info">
+                    <h3>Website Thương Mại Điện Tử</h3>
+                    <p>Xây dựng trang web bán hàng tích hợp giỏ hàng, thanh toán trực tuyến và trang quản trị gọn nhẹ.</p>
+                    <a href="#" style="color: #007bff; text-decoration: none; font-weight: bold;">Xem chi tiết →</a>
+                </div>
+            </div>
+            <!-- Dự án 2 -->
+            <div class="project-card">
+                <div class="project-img">Hình ảnh dự án 2</div>
+                <div class="project-info">
+                    <h3>Ứng Dụng Quản Lý Công Việc</h3>
+                    <p>Ứng dụng giúp người dùng sắp xếp thời gian, tạo danh sách công việc cần làm với thông báo thời gian thực.</p>
+                    <a href="#" style="color: #007bff; text-decoration: none; font-weight: bold;">Xem chi tiết →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background: #eee;">
+
+    <!-- Phần Liên hệ -->
+    <section id="contact">
+        <h2 class="section-title">Kết Nối Với Tôi</h2>
+        <div class="contact-info">
+            <p>Tôi luôn sẵn sàng cho các cơ hội hợp tác mới hoặc các dự án freelance thú vị.</p>
+            <p><strong>Email:</strong> tuvancuaban@email.com</p>
+            <p><strong>Số điện thoại:</strong> 0123 456 789</p>
+            <p><strong>Địa chỉ:</strong> Hà Nội, Việt Nam</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Nguyễn Văn A. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
